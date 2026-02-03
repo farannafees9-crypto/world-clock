@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Clock</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            max-width: 900px;
+            width: 90%;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .clocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .clock-card {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .clock-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.45);
+        }
+
+        .country-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .flag {
+            font-size: 1.5rem;
+        }
+
+        .time-display {
+            font-size: 2rem;
+            font-weight: 300;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 2px;
+        }
+
+        .date-display {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 5px;
+        }
+
+        .timezone-display {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        .last-updated {
+            text-align: center;
+            font-size: 0.8rem;
+            opacity: 0.7;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .clocks-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .time-display {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌍 World Clock</h1>
+        
+        <div class="clocks-grid">
+            <div class="clock-card">
+                <div class="country-name">
+                    <span class="flag">🇯🇵</span>
+                    <span>Japan</span>
+                </div>
+                <div class="date-display" id="japan-date"></div>
+                <div class="time-display" id="japan-time"></div>
+                <div class="timezone-display">JST (UTC+9)</div>
+            </div>
+
+            <div class="clock-card">
+                <div class="country-name">
+                    <span class="flag">🇺🇸</span>
+                    <span>United States</span>
+                </div>
+                <div class="date-display" id="usa-date"></div>
+                <div class="time-display" id="usa-time"></div>
+                <div class="timezone-display">EST (UTC-5)</div>
+            </div>
+
+            <div class="clock-card">
+                <div class="country-name">
+                    <span class="flag">🇮🇪</span>
+                    <span>Ireland</span>
+                </div>
+                <div class="date-display" id="ireland-date"></div>
+                <div class="time-display" id="ireland-time"></div>
+                <div class="timezone-display">GMT (UTC+0)</div>
+            </div>
+        </div>
+
+        <div class="last-updated" id="last-updated"></div>
+    </div>
+
+    <script>
+        function updateClocks() {
+            const now = new Date();
+
+            // Japan (UTC+9)
+            const japanTime = new Date(now.toLocaleString("en-US", {timeZone: "Asia/Tokyo"}));
+            document.getElementById('japan-time').textContent = formatTime(japanTime);
+            document.getElementById('japan-date').textContent = formatDate(japanTime);
+
+            // USA Eastern (UTC-5)
+            const usaTime = new Date(now.toLocaleString("en-US", {timeZone: "America/New_York"}));
+            document.getElementById('usa-time').textContent = formatTime(usaTime);
+            document.getElementById('usa-date').textContent = formatDate(usaTime);
+
+            // Ireland (UTC+0)
+            const irelandTime = new Date(now.toLocaleString("en-US", {timeZone: "Europe/Dublin"}));
+            document.getElementById('ireland-time').textContent = formatTime(irelandTime);
+            document.getElementById('ireland-date').textContent = formatDate(irelandTime);
+
+            // Update last updated time
+            document.getElementById('last-updated').textContent = `Last updated: ${formatTime(now)}`;
+        }
+
+        function formatTime(date) {
+            return date.toLocaleTimeString('en-US', {
+                hour12: true,
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+        }
+
+        function formatDate(date) {
+            return date.toLocaleDateString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+        }
+
+        // Update clocks immediately and then every second
+        updateClocks();
+        setInterval(updateClocks, 1000);
+    </script>
+</body>
+</html>
